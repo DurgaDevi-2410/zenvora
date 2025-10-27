@@ -1,0 +1,92 @@
+/* Variables for easy customization */
+:root {
+  --background-color: #f7f7f7; /* Light gray background from the image */
+  --icon-color: #333;         /* Dark gray/black for icons and titles */
+  --text-color: #666;         /* Lighter gray for subtext */
+  --border-color: #ccc;      /* For the optional dividing line */
+  --font-family: sans-serif;
+}
+
+/* --- Features Section --- */
+.features-section {
+ 
+  padding: 40px 20px;
+  /* Adds the subtle dark border at the bottom seen in the image */
+  border-bottom: 1px solid #c9c9c9; 
+  font-family: var(--font-family);
+}
+
+.features-container {
+  max-width: 1200px; /* Adjust as needed for your site's main content width */
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-around; /* Distributes items evenly */
+  align-items: flex-start; /* Aligns items to the top (important for card content) */
+  flex-wrap: wrap; /* Allows wrapping on smaller screens */
+  gap: 30px; /* Space between the cards */
+}
+
+/* --- Feature Card --- */
+.feature-card {
+  display: flex;
+  align-items: flex-start; /* Aligns icon and text to the top */
+  flex: 1; /* Allows the cards to take up equal space */
+  min-width: 200px; /* Ensures cards don't get too narrow */
+  padding: 10px 0;
+}
+
+
+.feature-card svg {
+  color: var(--icon-color);
+  margin-right: 15px; /* Space between the icon and the text block */
+  /* The icons in the image look slightly smaller than 40px stroke-width 1.5, 
+     but this uses the prop values you set in the React component. */
+}
+
+/* --- Text Content --- */
+.feature-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-title {
+  font-size: 16px;
+  font-weight: 600; /* Bolder for the main title */
+  color: var(--icon-color);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.feature-subtext {
+  font-size: 14px;
+  font-weight: 400; /* Regular weight for the subtext */
+  color: var(--text-color);
+  margin: 5px 0 0 0;
+  line-height: 1.2;
+}
+
+/* Optional: Add vertical dividers between features like some e-commerce sites */
+/*
+.feature-card:not(:last-child) {
+    border-right: 1px solid var(--border-color);
+    padding-right: 30px;
+}
+*/
+
+/* --- Optional: Responsiveness for smaller screens --- */
+@media (max-width: 768px) {
+  .features-container {
+    justify-content: center;
+  }
+  
+  .feature-card {
+    flex-basis: 45%; /* Two features per row */
+  }
+}
+
+@media (max-width: 480px) {
+  .feature-card {
+    flex-basis: 100%; /* One feature per row */
+    justify-content: flex-start;
+  }
+}

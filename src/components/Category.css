@@ -1,0 +1,55 @@
+/* Category Container */
+.category-container {
+  width: 100%;
+  background-color: #fff;
+  padding: 15px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Marquee */
+.category-marquee {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 0;
+}
+
+/* Category Buttons */
+.category-btn {
+   background: linear-gradient(90deg, #ef4444, #a855f7);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0 10px;
+  white-space: nowrap;
+  font-weight: 500;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Hover Effect */
+.category-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #0056b3, #0a58ca);
+}
+
+/* Active Category */
+.active-category {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(40, 167, 69, 0.6);
+}
+
+/* For smaller screens */
+@media (max-width: 768px) {
+  .category-btn {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+  }
+}

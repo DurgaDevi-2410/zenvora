@@ -1,0 +1,63 @@
+/* Pagination Container Styling */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px; /* Space between buttons and ellipsis */
+  font-family: Arial, sans-serif;
+  position: relative;
+  left: 550px;
+}
+
+/* Button Base Styling (All page numbers, Prev, Next) */
+.pagination button {
+  background-color: transparent;
+  color: #333;
+  border: none;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  border-radius: 4px; /* Default slight rounding for number buttons */
+}
+
+/* Styling for Prev and Next buttons (The large red ones) */
+.pagination .prev-next {
+  background-color: #e50914; /* A vibrant red, similar to the image */
+  color: white;
+  font-weight: bold;
+  padding: 10px 20px; /* Slightly larger padding */
+  border-radius: 6px; /* More rounded corners for the Prev/Next buttons */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.pagination .prev-next:hover:not(:disabled) {
+  background-color: #f40612; /* Slightly brighter red on hover */
+}
+
+/* Disabled Prev/Next button styling */
+.pagination .prev-next:disabled {
+  background-color: #f88; /* Lighter red to indicate disabled state */
+  cursor: not-allowed;
+  opacity: 0.6; /* Slightly fade the disabled button */
+}
+
+/* Hover effect for page number buttons */
+.pagination button:not(.prev-next):not(.active):hover {
+  color: #e50914; /* Red text on hover */
+}
+
+/* Active page number styling (The one that's red in the image) */
+.pagination button.active {
+  color: #e50914; /* Red text color for the active page */
+  font-weight: bold;
+}
+
+/* Ellipsis styling */
+.pagination .ellipsis {
+  color: #333;
+  font-size: 16px;
+  padding: 8px 0; /* Align with button height */
+  user-select: none; /* Prevents text selection on '...' */
+}

@@ -1,0 +1,62 @@
+/* ... other styles for products-container ... */
+
+.products-container {
+  /* Basic padding for the page content */
+  padding: 20px;
+  max-width: 1200px; /* Limit max width for better viewing on large screens */
+  margin: 0 auto; /* Center the container */
+}
+.products-container > div {
+  /* This targets the div that wraps the FilterSection and products-list */
+  display: grid;
+  /* Define the layout: 250px for the filter, and the rest (1fr) for the products */
+  grid-template-columns: 250px 1fr;
+  gap: 30px; /* Space between the filter and the products */
+  max-width: 1200px; 
+  margin: 0 auto;
+}
+
+/* Style for the product list grid - keeps the original layout logic */
+.products-list {
+  display: grid;
+  /* Create 4 equal columns within the 1fr space */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px; 
+  margin-top: 50px; /* Remove top margin as the grid handles spacing */
+  padding-bottom: 50px;
+  height: 100px;
+}
+
+/* For smaller screens, adjust the main grid layout */
+@media (max-width: 1024px) {
+  .products-container > div {
+    grid-template-columns: 200px 1fr; /* Make sidebar a bit narrower */
+    gap: 20px;
+  }
+  .products-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Collapse to a single column layout on mobile/tablet */
+  .products-container > div {
+    grid-template-columns: 1fr; /* Single column */
+    gap: 0;
+  }
+  
+  /* Make the filter section full width and put it above the products */
+  .filter-section-container {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+    min-height: auto;
+  }
+
+  .products-list {
+    grid-template-columns: repeat(3, 1fr);
+    padding-top: 20px;
+  }
+}
+
+/* ... rest of the original Products.css styles ... */

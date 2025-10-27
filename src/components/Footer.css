@@ -1,0 +1,180 @@
+/* --- Variables for easy customization --- */
+:root {
+    --footer-bg-color: #1a1e27;     /* Dark navy/black background */
+    --text-color-light: #f0f0f0;    /* Light text color */
+    --text-color-link: #cccccc;     /* Slightly darker for links */
+    --text-color-hover: #ffffff;    /* White on hover */
+    --accent-color: #e30d17;        /* Bright red for logo and button */
+    --font-family: sans-serif;
+}
+
+/* --- Base Footer Styling --- */
+.footer-section {
+    background-color: var(--footer-bg-color);
+    color: var(--text-color-light);
+    font-family: var(--font-family);
+    padding-top: 50px; /* Space above the main content */
+}
+
+/* --- Top Container: Grid Layout for Columns --- */
+.footer-top-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 50px 20px;
+    display: grid;
+    /* Define 4 columns. Adjust sizes to match the image spacing */
+    grid-template-columns: 1.5fr 1fr 0.5fr 1.5fr; 
+    gap: 40px;
+}
+
+/* --- Column Headings and Links --- */
+.footer-heading {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text-color-light); /* Headings are bright white */
+}
+
+.footer-col a {
+    color: var(--text-color-link);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-col a:hover {
+    color: var(--text-color-hover);
+}
+
+/* --- Column 1: Company Info --- */
+.footer-logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent-color); /* Red color for the logo */
+    margin-bottom: 5px;
+}
+
+.footer-tagline {
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    color: var(--text-color-link);
+}
+
+.footer-contact-info p {
+    font-size: 0.9rem;
+    margin: 3px 0;
+}
+
+/* --- Column 2: Quick Links List --- */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    font-size: 0.9rem;
+}
+
+/* --- Column 3: Social Icons --- */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: -5px; /* Adjust to align with heading */
+}
+
+.social-icon-link {
+    display: flex; /* Centers the icon */
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color-light); /* Icons are white */
+    /* Add border/background if you want the icons to be circular/square */
+}
+
+/* --- Column 4: Newsletter Form --- */
+.newsletter-text {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    color: var(--text-color-link);
+}
+
+.newsletter-form {
+    display: flex;
+}
+
+.newsletter-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 0; /* Match the square look in the image */
+    font-size: 0.9rem;
+    background-color: #272c36; /* Darker input background */
+    color: var(--text-color-light);
+    outline: none;
+}
+
+.newsletter-input::placeholder {
+    color: #888;
+}
+
+.newsletter-button {
+    background-color: var(--accent-color); /* Bright red button */
+    color: var(--text-color-light);
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.newsletter-button:hover {
+    background-color: #ff3333; /* Slightly brighter red on hover */
+}
+
+/* --- Footer Bottom (Copyright) --- */
+.footer-bottom {
+    border-top: 1px solid #272c36; /* Subtle line separating bottom section */
+    padding: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-color-link);
+}
+
+.copyright-brand {
+    color: var(--accent-color); /* Highlight brand name in red */
+    font-weight: 600;
+}
+
+/* --- Responsiveness (Tablet/Mobile) --- */
+@media (max-width: 992px) {
+    .footer-top-container {
+        /* Switch to a 2-column layout for tablets */
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-top-container {
+        /* Switch to a single-column layout for mobile phones */
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-bottom: 30px;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-input,
+    .newsletter-button {
+        width: 100%;
+    }
+
+    .newsletter-input {
+        margin-bottom: 10px;
+    }
+}

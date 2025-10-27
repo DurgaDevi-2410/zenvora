@@ -1,0 +1,173 @@
+/* Page Background and Centering */
+.contact-page-container {
+    /* Dark gradient background for the whole page */
+    background: linear-gradient(135deg, #1e092b, #4a1941);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+    color: #fff;
+}
+
+/* The main container card */
+.contact-card {
+    background: rgba(255, 255, 255, 0.05); /* Semi-transparent background */
+    backdrop-filter: blur(5px); /* Optional: Adds a subtle frosted glass effect */
+    padding: 50px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 1000px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Main Heading */
+.contact-heading {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.highlight-text {
+    color: #ff416c; /* Bright pink/red color for Zaptro */
+}
+
+/* Flex layout for the two columns */
+.contact-content {
+    display: flex;
+    gap: 50px;
+}
+
+/* Left Column: Contact Info Section */
+.contact-info-section {
+    flex: 1;
+    padding-right: 20px;
+}
+
+.info-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.info-support-text {
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+.info-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+.icon {
+    margin-right: 15px;
+    font-size: 18px;
+}
+
+.detail-label {
+    font-weight: bold;
+    margin-right: 5px;
+    display: block; /* Ensures label starts on its own line if it wraps */
+    color: #ff416c; /* Highlight the label */
+}
+
+.detail-text {
+    margin: 0;
+    color: #ddd;
+}
+
+/* Right Column: Contact Form */
+.contact-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-label {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-weight: 500;
+}
+
+.form-input,
+.form-textarea {
+    background-color: rgba(255, 255, 255, 0.1); /* Slightly lighter background for inputs */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    color: #fff;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    border-color: #ff416c;
+    outline: none;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.form-textarea {
+    resize: none;
+    height: 150px;
+}
+
+/* Gradient Button */
+.send-message-button {
+    background: linear-gradient(to right, #ee0979, #ff6a00); /* Red-to-Orange gradient */
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.3s ease, transform 0.1s ease;
+    align-self: flex-start; /* Aligns button to the left */
+    box-shadow: 0 4px 10px rgba(255, 106, 0, 0.4);
+}
+
+.send-message-button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .contact-card {
+        padding: 30px;
+    }
+    
+    .contact-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .contact-info-section {
+        padding-right: 0;
+    }
+
+    .contact-heading {
+        font-size: 28px;
+    }
+}
