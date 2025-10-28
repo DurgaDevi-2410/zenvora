@@ -1,4 +1,3 @@
-// src/pages/Cart.jsx
 import React, { useState, useMemo } from "react";
 import { useCart } from "../context/CartContext";
 import "./Cart.css";
@@ -19,13 +18,11 @@ const Cart = () => {
     phone: "",
   });
 
-  // Fill user details
   const handleDetectLocation = () => {
     if (!isLoaded || !user) {
       toast.warn("User not loaded yet. Please wait or sign in.");
       return;
     }
-
     setDeliveryInfo({
       fullName: user.fullName || "",
       address: user.publicMetadata?.address || "",
@@ -34,33 +31,26 @@ const Cart = () => {
       country: user.publicMetadata?.country || "",
       phone: user.phoneNumbers?.[0]?.phoneNumber || "",
     });
-
     toast.success("User location detected successfully!");
   };
 
-  // Handle input changes
   const handleChange = (e) => {
     setDeliveryInfo({ ...deliveryInfo, [e.target.name]: e.target.value });
   };
 
-  // Handle form submit
   const handleSubmit = (e) => {
     e.preventDefault();
     toast.success("✅ Delivery info saved successfully!");
-    console.log("Delivery Info Submitted:", deliveryInfo);
   };
 
-  // Proceed to checkout
   const handleCheckout = () => {
     if (cartItem.length === 0) {
       toast.error("Cart is empty! Add some items first.");
       return;
     }
-
     toast.info("🚚 Your order will be delivered in 2 days!");
   };
 
-  // Totals calculation
   const { itemsTotal, deliveryCharge, handlingCharge, grandTotal } = useMemo(() => {
     const total = cartItem.reduce(
       (sum, item) => sum + item.price * (item.quantity || 1),
@@ -99,12 +89,13 @@ const Cart = () => {
                       <h2 className="item-title">{item.title}</h2>
                       <p className="item-price">₹{item.price.toFixed(2)}</p>
                     </div>
-                    <div className="flex-spacer"></div>
+
                     <div className="quantity-controls">
                       <button onClick={() => decrementQuantity(item.id)}>-</button>
                       <span>{item.quantity}</span>
                       <button onClick={() => incrementQuantity(item.id)}>+</button>
                     </div>
+
                     <button
                       className="delete-button"
                       onClick={() => removeItem(item.id)}
@@ -203,11 +194,6 @@ const Cart = () => {
               )}
             </div>
             <div className="bill-row">
-
-
-
-
-              
               <span>📦 Handling charge</span>
               <span>₹{handlingCharge.toFixed(2)}</span>
             </div>

@@ -1,62 +1,103 @@
-/* ... other styles for products-container ... */
+/* ================================================= */
+/* 1. General Product Page Layout & Reset */
+/* ================================================= */
 
 .products-container {
-  /* Basic padding for the page content */
   padding: 20px;
-  max-width: 1200px; /* Limit max width for better viewing on large screens */
-  margin: 0 auto; /* Center the container */
-}
-.products-container > div {
-  /* This targets the div that wraps the FilterSection and products-list */
-  display: grid;
-  /* Define the layout: 250px for the filter, and the rest (1fr) for the products */
-  grid-template-columns: 250px 1fr;
-  gap: 30px; /* Space between the filter and the products */
-  max-width: 1200px; 
-  margin: 0 auto;
+  max-width: 1400px;
+  margin: 0 auto; /* CENTER THE WHOLE CONTAINER */
+  /* REMOVED: margin-left: 200px; (This prevents responsiveness) */
+  margin-top: 90px; /* Space below header/navbar */
 }
 
-/* Style for the product list grid - keeps the original layout logic */
+.products-content {
+  display: flex;
+  gap: 20px;
+}
+
+/* Fallback/Loading Video */
+.video {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+/* ================================================= */
+/* 2. Product Grid Layout (Desktop) */
+/* ================================================= */
+
 .products-list {
+  flex-grow: 1; 
   display: grid;
-  /* Create 4 equal columns within the 1fr space */
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px; 
-  margin-top: 50px; /* Remove top margin as the grid handles spacing */
-  padding-bottom: 50px;
-  height: 100px;
+  /* 3 columns on large screens */
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 20px;
+  padding: 0;
+  margin: 0;
 }
 
-/* For smaller screens, adjust the main grid layout */
-@media (max-width: 1024px) {
-  .products-container > div {
-    grid-template-columns: 200px 1fr; /* Make sidebar a bit narrower */
-    gap: 20px;
-  }
+.no-products {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 1.5rem;
+  padding: 50px 0;
+  color: #666;
+}
+
+/* ================================================= */
+/* 3. Responsive Breakpoints */
+/* ================================================= */
+
+/* 💻 Large screens (laptops, desktops) - Max 1200px */
+@media (max-width: 1200px) {
+  /* Maintain 3 columns */
   .products-list {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (max-width: 768px) {
-  /* Collapse to a single column layout on mobile/tablet */
-  .products-container > div {
-    grid-template-columns: 1fr; /* Single column */
-    gap: 0;
+/* 📱 Tablets (portrait) - Max 992px */
+@media (max-width: 992px) {
+  .products-content {
+    flex-direction: column; /* Stack filter and products */
   }
   
-  /* Make the filter section full width and put it above the products */
-  .filter-section-container {
-    width: 100%;
-    border-right: none;
-    border-bottom: 1px solid #e0e0e0;
-    min-height: auto;
+  /* Hide the desktop filter pane and show the mobile button */
+  .filter-panel {
+    display: none; /* Hide desktop filter sidebar */
+  }
+  .products-content > .bottom-filter-btn { 
+    display: flex; 
+    order: -1; /* Place the button above the product list */
+    margin-bottom: 20px;
+    align-self: flex-end; /* Align filter button to the right */
   }
 
+  /* Switch to 2 columns on tablets */
   .products-list {
-    grid-template-columns: repeat(3, 1fr);
-    padding-top: 20px;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* ... rest of the original Products.css styles ... */
+/* 📱 Mobile devices (large phones) - Max 600px */
+@media (max-width: 600px) {
+  .products-container {
+    padding: 10px; /* Reduce container padding */
+  }
+  .products-list {
+    /* 2 columns for most phones */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 10px;
+  }
+}
+
+/* 📱 Small phones or very compact screens - Max 480px */
+@media (max-width: 480px) {
+  .products-list {
+    /* Single column for very small screens */
+    grid-template-columns: 1fr; 
+  }
+}
+
+

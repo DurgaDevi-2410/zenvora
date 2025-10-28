@@ -1,253 +1,196 @@
-.filter-section-container {
-  /* Keep previous styles for the sidebar container */
-  width: 250px; 
-  padding: 20px;
-  background-color: #f8f8f8; 
-  border-right: 1px solid #e0e0e0; 
-  min-height: 500px;
+/* ================================================= */
+/* 1. Filter Sidebar (Desktop) */
+/* ================================================= */
+
+.filter-panel {
+  width: 280px; /* Fixed width for desktop sidebar */
+  flex-shrink: 0;
+  padding: 15px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  height: fit-content; 
 }
 
-.filter-section-container input[type="text"] {
-  /* Keep previous styles for the search input */
+.filter-header {
+  display: none; /* Hide header elements on desktop */
+}
+
+/* --- Content Styles (Search, H3, Category, Brand, Price) --- */
+.filter-panel h2 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.filter-panel h3 {
+  font-size: 1.1rem;
+  margin: 20px 0 10px 0;
+  color: #555;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+.filter-panel input[type="text"],
+.brand-select-container select {
   width: 100%;
   padding: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
   border: 1px solid #ccc;
-  border-radius: 4px;
-  box-sizing: border-box; 
-  font-size: 16px;
+  border-radius: 5px;
+  box-sizing: border-box;
 }
-
-.filter-section-container h1 {
-  /* Style for the Section headings (Category, Brand) */
-  font-size: 22px; /* Slightly larger heading as per screenshot */
-  font-weight: 700;
-  color: #000; /* Black for prominence */
-  margin-bottom: 15px; /* More space after heading */
-  padding-bottom: 0; /* Remove padding/border from the previous version */
-  border-bottom: none; 
-}
-
-/* --- Category List Styles --- */
 
 .category-list {
   display: flex;
-  flex-direction: column;
-  gap: 15px; /* Space between category items */
-  padding-bottom: 30px; /* Space before the next section (Brand) */
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .category-item {
   display: flex;
   align-items: center;
-  /* Add padding to the whole item to make the clickable/hover area larger */
-  padding: 2px 0; 
+  background-color: #e9e9e9;
+  padding: 5px 10px;
+  border-radius: 20px;
   cursor: pointer;
+  transition: background-color 0.2s;
 }
 
-.category-item:hover label {
-  color: #f63c4e; /* Highlight text on hover (e.g., to red) */
+.category-item:hover {
+  background-color: #ddd;
 }
 
 .category-item input[type="checkbox"] {
-  /* Style for the checkbox itself */
-  /* Remove default styling and apply custom size/color */
-  appearance: none;
-  -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
-  border: 2px solid #999;
-  border-radius: 2px;
-  margin-right: 12px; /* Space between checkbox and text */
-  cursor: pointer;
-  display: grid;
-  place-content: center;
+  appearance: none; 
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
 
-/* Checkbox Checked State */
-.category-item input[type="checkbox"]:checked {
-  background-color: #f63c4e; /* Red fill when checked */
-  border-color: #f63c4e; /* Red border when checked */
+.category-item input[type="checkbox"]:checked + label {
+  font-weight: bold;
+  color: #007bff;
 }
-
-
-.category-item input[type="checkbox"]:checked::before {
-  content: '✓'; 
-  font-size: 14px;
-  color: white;
-  line-height: 1; /* Adjust vertical alignment */
-}
-
-
 
 .category-item label {
-  /* Style for the category text (was a button) */
-  font-size: 16px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.price-range-container label {
+  display: block;
+  margin-bottom: 10px;
   font-weight: 500;
   color: #333;
-  margin: 0; /* Remove any default button/label margins */
-  text-transform: uppercase; /* Match the uppercase text in the image */
+}
+
+.price-range-container input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  background: #ddd;
+  border-radius: 5px;
   cursor: pointer;
-  line-height: 1.2; /* Ensure good line spacing */
+  margin-top: 5px;
 }
-
-/* If you need to revert the h1 styling for 'Brand' */
-.brand-heading {
-    margin-top: 20px;
-}
-
-
-/* ... Keep all previous FilterSection.css styles (Container, Search, H1, Category List) ... */
-
-/* --- Brand Section Styles --- */
-
-.brand-heading {
-    /* Style for the 'Brand' H1, which is prominent and separate from the list */
-    font-size: 22px;
-    font-weight: 700;
-    color: #000;
-    margin-top: 25px; /* Add margin above the Brand heading to separate it from Category */
-    margin-bottom: 15px; 
-}
-
-.brand-select-container {
-    width: 100%;
-    /* Position relative to easily style the custom dropdown arrow if needed */
-    position: relative; 
-}
-
-.brand-select-container select {
-    /* Style the actual dropdown element */
-    width: 100%;
-    padding: 10px 15px; /* Padding inside the box */
-    font-size: 16px;
-    border: 1px solid #ccc;
-    border-radius: 6px; /* Rounded corners for the box */
-    background-color: white; /* White background */
-    cursor: pointer;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Optional subtle shadow */
-
-    /* Remove default system styling (needed for custom arrow, though optional here) */
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    
-    /* Add padding to the right to prevent text from overlapping the system arrow */
-    padding-right: 30px; 
-}
-
-
-/* You can optionally add a custom arrow, since `appearance: none` removes the default one. */
-/* If you keep `appearance: none`, the browser's default arrow might disappear. 
-   If you want to keep the appearance simple, you can remove the `appearance: none` lines. */
-.brand-select-container::after {
-    content: '⌵'; /* Unicode character for a small down arrow/chevron */
-    position: absolute;
-    top: 50%;
-    right: 10px;
-    transform: translateY(-50%);
-    pointer-events: none; /* Allows clicks to pass through to the select element */
-    font-size: 18px;
-    color: #555;
-}
-
-/* ... Keep all previous FilterSection.css styles (Container, Search, H1, Category, Brand) ... */
-
-/* --- Price Range Section Styles --- */
-
-.price-heading {
-    /* Reuse heading style, add margin above it */
-    font-size: 22px;
-    font-weight: 700;
-    color: #000;
-    margin-top: 25px;
-    margin-bottom: 15px; 
-}
-
-.price-range-container {
-    padding-bottom: 25px; /* Space below the slider */
-}
-
-.price-display {
-    display: block; /* Make it take full width */
-    font-size: 16px;
-    font-weight: 500;
-    color: #333;
-    margin-bottom: 15px;
-}
-
-/* Base style for the range input (slider) */
-input[type="range"] {
-    width: 100%;
-    height: 10px;
-    -webkit-appearance: none; /* Remove default browser styling */
-    appearance: none;
-    cursor: pointer;
-    background: transparent; /* Needed for custom styling to work */
-}
-
-/* Custom Track (the red line) for WebKit (Chrome, Safari) */
-input[type="range"]::-webkit-slider-runnable-track {
-    width: 100%;
-    height: 6px;
-    background: #f63c4e; /* Red track color */
-    border-radius: 5px;
-    border: none;
-}
-
-/* Custom Thumb (the circle handle) for WebKit */
-input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    margin-top: -6px; /* Center the thumb vertically on the track */
-    height: 18px;
-    width: 18px;
-    border-radius: 50%; /* Circular thumb */
-    background: #f63c4e; /* Red thumb color */
-    border: 1px solid #ffffff; /* Optional white border for contrast */
-    box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
-}
-
-/* Custom Track for Firefox */
-input[type="range"]::-moz-range-track {
-    width: 100%;
-    height: 6px;
-    background: #f63c4e; /* Red track color */
-    border-radius: 5px;
-    border: none;
-}
-
-/* Custom Thumb for Firefox */
-input[type="range"]::-moz-range-thumb {
-    height: 18px;
-    width: 18px;
-    border-radius: 50%;
-    background: #f63c4e;
-    border: 1px solid #ffffff;
-    box-shadow: 0 0 2px rgba(0, 0, 0, 0.3);
-}
-
-
-/* --- Reset Button Style --- */
 
 .reset-button {
-    /* Match the style of the Add to Cart buttons for consistency */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #f63c4e; /* Red color matching the screenshot */
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 20px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-    width: auto; /* Allow button width to fit content */
-    margin-top: 15px; /* Space above the button */
+  width: 100%;
+  padding: 10px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: background-color 0.3s;
 }
 
 .reset-button:hover {
-    background-color: #d83443; /* Darker red on hover */
+  background-color: #c82333;
 }
+
+/* ================================================= */
+/* 2. Mobile/Tablet Filter Panel & Button */
+/* ================================================= */
+
+.bottom-filter-btn {
+  display: none; /* Hide on Desktop */
+}
+
+@media (max-width: 992px) {
+  /* Mobile Button (Fixed at the bottom right) */
+  .bottom-filter-btn {
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    position: fixed; 
+    bottom: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    font-size: 1.1rem;
+    z-index: 100;
+    cursor: pointer;
+    gap: 8px;
+  }
+  
+  /* Filter Panel (Mobile Sidebar) */
+  .filter-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80%; 
+    max-width: 350px;
+    height: 100%;
+    z-index: 200;
+    transform: translateX(-100%); /* Start off-screen */
+    transition: transform 0.3s ease-in-out;
+    background-color: white;
+    border: none;
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+  }
+
+  .filter-panel.active {
+    transform: translateX(0); /* Slide in */
+  }
+
+  .filter-header {
+    display: flex; /* Show header on mobile */
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+  }
+
+  .filter-header .close-btn {
+    background: none;
+    border: none;
+    color: #333;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  
+  /* Overlay */
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 150;
+    cursor: pointer;
+  }
+}
+
+

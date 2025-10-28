@@ -5,6 +5,7 @@
   z-index: 10;
   background-color: #f9f9f9;
   min-height: 10vh;
+  margin-top: 50px;
 }
 
 /* Header */
@@ -76,7 +77,7 @@
 
 .price {
   font-weight: 600;
-  color: #2c3e50;
+  color: #cc0c39;
   margin: 5px 0;
 }
 
@@ -88,7 +89,7 @@
 
 /* Add to Cart Button */
 .add-to-cart-btn {
-  background-color: #0d6efd;
+  background-color: #cc0c39;
   color: white;
   padding: 8px 12px;
   border: none;

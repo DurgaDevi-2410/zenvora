@@ -1,288 +1,325 @@
-/*
- * ====================================
- * 1. General Carousel Structure
- * ====================================
- */
+/* --- Base Carousel Styles --- */
 .carousel-wrapper {
-  /* Full viewport width and height */
-  width: 100%;
-  height: 630px; 
-  
-  /* Dark, luxurious gradient background */
-  background: linear-gradient(135deg, #2a0a5e 0%, #0d012c 100%);
-  overflow: hidden;
-  position: relative; 
+    /* Full width and dark background for the main area */
+    width: 100%;
+    background-color: #000; /* Black background */
+    padding: 0;
+    margin: 0;
+    /* Using a fixed height is generally discouraged, min-height on slide is better.
+       I'm keeping your 700px but will adjust on smaller screens. */
+    height: 700px;
 }
 
-/* Individual Slide: Use flexbox for the image (left) / text (right) layout */
+/* Individual slide container */
 .carousel-slide {
-  /* IMPORTANT: Use !important to override default inline styles from react-slick */
-  display: flex !important; 
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 5%; /* Horizontal padding for content from the edges */
-  height: 500px; 
-  box-sizing: border-box;
-  overflow: hidden; 
+    display: flex !important; /* Use !important to override slick-slide default if necessary */
+    align-items: center;
+    justify-content: center;
+    min-height: 700px; /* Ensure a minimum height for the slide */
+    padding: 40px 80px;
+    background: linear-gradient(to right, #4b0082, #000000); /* Dark violet to black gradient for the background */
+    color: #fff;
+    position: relative;
+    overflow: hidden;
 }
 
-/*
- * ====================================
- * 2. Left Section (Product Image & Effects)
- * ====================================
- */
+/* --- Left Section (Image) --- */
 .carousel-left {
-  flex: 1; 
-  max-width: 50%; /* Max width for image area */
-  display: flex;
-  justify-content: center; /* Center the image within its container */
-  align-items: center;
-  position: relative;
-  z-index: 2; /* Ensure image is above the text background/glow */
-  padding-right: 20px;
-  margin-top: 100px;
-  /* order: 1; /* Desktop: First item (Left) - removed as it's default flex order */
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2; /* Keep content above the background effect */
+    margin-top: 40px;
 }
 
-/* The actual product image */
 .carousel-left img {
-  width: 100%;
-  max-width: 390px; /* Max size for the image */
-  height: auto;
-  object-fit: contain; 
-  position: relative; /* Changed from absolute to relative to flow naturally */
-  z-index: 3; /* Highest z-index to be on top of circles */
-  border-radius: 50%; /* You have border-radius: 50% here, will make image circular */
-  
-  /* --- HOVER EFFECT ADDED HERE --- */
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-  box-shadow: 0 0 30px rgba(255, 77, 109, 0.7), /* Pink glowing shadow */
-              0 0 60px rgba(255, 77, 109, 0.4);
+    /* The product image itself */
+    width: 100%;
+    max-width: 300px; /* Limit the size of the image */
+    height: auto;
+    object-fit: contain;
+ 
 }
 
-/* Hover effect for the image */
-.carousel-left img:hover {
-  transform: scale(1.05); /* Slightly enlarge the image */
-  
+/* Circular Highlight Effect (The most distinctive visual element) */
+.carousel-left::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px; /* Size of the circle */
+    height: 400px;
+    border-radius: 50%;
+    /* Gradient for the glowing circle */
+    background: radial-gradient(circle, rgba(169, 0, 255, 0.3) 0%, rgba(169, 0, 255, 0.1) 40%, rgba(0, 0, 0, 0) 70%);
+    box-shadow: 0 0 50px rgba(169, 0, 255, 0.5); /* Outer glow */
+    border: 3px solid rgba(169, 0, 255, 0.5); /* Border on the circle edge */
+    z-index: 1;
+}
+/* Ensure the image stays on top of the circle */
+.carousel-left img {
+    z-index: 3;
 }
 
-
-/* * Circular Background & Glow Effect (Moved to the LEFT)
- */
-
-/* 1. The White Circular background for the product */
-.carousel-slide:after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  /* Positioning the circle on the LEFT side */
-  left: 5%; 
-  transform: translateY(-50%);
-  width: 450px; 
-  height: 450px; 
-  background-color: white;
-  border-radius: 50%;
-  z-index: 1; /* Behind the image */
-}
-
-/* 2. The Soft Pink/Red Glow effect (using a radial gradient) */
-.carousel-slide:before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  /* Positioning the glow to frame the product/white circle */
-  left: 0%; 
-  transform: translateY(-50%);
-  width: 600px; 
-  height: 600px;
-  /* Radial gradient for the soft glow effect */
-  background: radial-gradient(circle, rgba(255, 77, 109, 0.3) 0%, rgba(255, 77, 109, 0.05) 40%, transparent 70%);
-  border-radius: 50%;
-  z-index: 0; /* Behind everything */
-}
-
-/*
- * ====================================
- * 3. Right Section (Text Content)
- * ====================================
- */
+/* --- Right Section (Text) --- */
 .carousel-right {
-  flex: 1; 
-  max-width: 50%; /* Max width for text area */
-  color: white;
-  padding-left: 20px;
-  margin-top: 90px;
-  /* order: 2; /* Desktop: Second item (Right) - removed as it's default flex order */
+    flex: 1.5;
+    padding-left: 50px;
+    text-align: left;
+    max-width: 600px;
+    z-index: 2;
 }
 
 .tagline {
-  color: #ff4d6d; /* Red/pink primary accent color */
-  font-size: 1.3rem;
-  font-weight: 500;
-  margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #ff4d84; /* Pinkish-red color from the example */
+    margin-bottom: 10px;
+    font-weight: 500;
 }
 
 .title {
-  font-size: 3.3rem;
-  font-weight: 700;
-  margin-bottom: 20px;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: #ffffff;
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    color: #fff;
+    text-transform: uppercase;
 }
 
 .description {
-  font-size: 1rem;
-  color: #c7c7c7;
-  line-height: 1.6;
-  margin-bottom: 30px;
-  max-width: 500px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 30px;
+    max-width: 500px;
 }
 
 .shop-btn {
- background: linear-gradient(90deg, #ef4444, #a855f7);
-  color: white;
-  border: none;
-  padding: 12px 30px;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.1s;
+    padding: 12px 35px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    /* Gradient for the button */
+    background: linear-gradient(to right, #ff4d84, #a900ff);
+    box-shadow: 0 5px 15px rgba(255, 77, 132, 0.4);
+    transition: all 0.3s ease;
 }
 
 .shop-btn:hover {
-  background-color: #e5395c; 
-  transform: translateY(-2px);
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 77, 132, 0.6);
 }
 
-
-/*
- * ====================================
- * 4. React-Slick Arrow Overrides
- * ====================================
- */
-.slick-prev:before,
-.slick-next:before {
-  color: #ff4d6d !important; 
-  font-size: 30px !important; 
-  opacity: 1 !important; 
+/* --- Slick Slider Overrides (Arrows) --- */
+/* Customizing the default slick arrows to match the design */
+.slick-prev:before, .slick-next:before {
+    font-family: 'slick';
+    font-size: 30px;
+    line-height: 1;
+    opacity: 1; /* Make arrows visible */
+    color: #fff; /* White arrows */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .slick-prev, .slick-next {
-  width: 40px !important;
-  height: 40px !important;
-  z-index: 10;
-  top: 50%;
-  transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.5); /* Dark semi-transparent background for arrows */
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
 }
 
 .slick-prev {
-  left: 20px !important;
+    left: 20px;
 }
 
 .slick-next {
-  right: 20px !important;
+    right: 20px;
 }
 
+.slick-prev:hover, .slick-next:hover {
+    background: rgba(169, 0, 255, 0.7); /* Hover effect */
+}
 
-/*
- * ====================================
- * 5. Media Queries for Responsiveness
- * ====================================
- */
+/* --- Responsive Design --- */
+/* 🖥 Extra large screens (large desktops, TVs) */
+@media (max-width: 1400px) {
+    .carousel-slide {
+        padding: 40px 60px;
+        min-height: 600px; /* Reduced from 700px */
+    }
+    .title {
+        font-size: 3rem;
+    }
+    .carousel-left::before {
+        width: 350px;
+        height: 350px;
+    }
+}
 
-/* Tablets and smaller desktops (992px and below) */
+/* 💻 Large screens (laptops, desktops) */
+@media (max-width: 1200px) {
+    .carousel-slide {
+        padding: 30px 40px;
+        min-height: 550px; /* Further reduction */
+    }
+    .carousel-left img {
+        max-width: 250px;
+    }
+    .carousel-left::before {
+        width: 300px;
+        height: 300px;
+    }
+    .title {
+        font-size: 2.5rem;
+    }
+    .carousel-right {
+        padding-left: 30px;
+    }
+}
+
+/* 🖥 Medium screens (small laptops, large tablets) */
 @media (max-width: 1024px) {
-  .title {
-    font-size: 2.5rem;
-  }
-
-  .carousel-slide:after {
-    width: 350px;
-    height: 350px;
-  }
-
-  .carousel-slide:before {
-    width: 500px;
-    height: 500px;
-  }
-
-  .carousel-left img {
-    max-width: 300px;
-  }
+    .carousel-slide {
+        min-height: 500px; /* Maintaining a good height before stacking */
+    }
+    .carousel-left {
+        flex: 1.2;
+    }
+    .carousel-right {
+        flex: 1.5;
+    }
+    .title {
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+    .tagline, .description {
+        font-size: 0.9rem;
+    }
 }
 
+/* 📱 Tablets (portrait) */
+/* **Crucial Stacking Point** - Elements go from horizontal to vertical */
+@media (max-width: 992px) {
+    .carousel-wrapper {
+        height: auto; /* Allow height to adjust for stacked content */
+    }
+    .carousel-slide {
+        flex-direction: column;
+        text-align: center !important;
+        padding: 60px 20px;
+        min-height: 600px; /* Increased height for stacked view */
+    }
+    
+    .carousel-left, .carousel-right {
+        flex: none; /* Disable flex sizing */
+        padding: 0;
+        margin-bottom: 30px;
+    }
 
-/* Mobile and small tablets (768px and below) */
+    .carousel-left img {
+        max-width: 200px;
+    }
+
+    /* Adjust the circle size for the stacked layout */
+    .carousel-left::before {
+        width: 280px;
+        height: 280px;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .description {
+        max-width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Reposition arrows to avoid hitting content */
+    .slick-prev { left: 5px; }
+    .slick-next { right: 5px; }
+}
+
+/* 📱 Tablets (small or landscape) */
 @media (max-width: 768px) {
-  .carousel-wrapper, .carousel-slide {
-    height: 650px; /* Increase height for vertical stacking */
-  }
-
-  .carousel-slide {
-    flex-direction: column; /* Stack image and text vertically */
-    padding: 50px 20px;
-  }
-
-  .carousel-left, .carousel-right {
-    max-width: 100%; /* Use full width */
-    padding-left: 0;
-    padding-right: 0;
-    text-align: center;
-    margin-top: 0; /* Reset margin for mobile */
-  }
-
-  .carousel-left {
-    order: 1; /* Image stays on top now */
-    margin-bottom: 30px;
-  }
-
-  .carousel-right {
-    order: 2; /* Text goes below the image */
-  }
-
-  .title {
-    font-size: 2rem;
-  }
-
-  .description {
-    max-width: 90%;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  /* Reposition circle/glow for the centered, stacked layout */
-  .carousel-slide:after,
-  .carousel-slide:before {
-    left: 50%; /* Center horizontally */
-    transform: translateX(-50%);
-  }
-
-  .carousel-slide:after {
-    top: 50px; /* Position white circle near the top image */
-    width: 250px;
-    height: 250px;
-  }
-
-  .carousel-slide:before {
-    top: 0px; 
-    width: 350px;
-    height: 350px;
-  }
-
-  .carousel-left img {
-    max-width: 200px;
-  }
+    .carousel-slide {
+        min-height: 550px;
+        padding: 50px 15px;
+    }
+    .title {
+        font-size: 2.2rem;
+    }
+    .carousel-left::before {
+        width: 250px;
+        height: 250px;
+    }
 }
 
-/* Small mobile devices (480px and below) */
+/* 📱 Mobile devices (large phones) */
+@media (max-width: 600px) {
+    .carousel-slide {
+        padding: 40px 10px;
+        min-height: 500px;
+    }
+    .title {
+        font-size: 1.8rem;
+    }
+    .tagline {
+        font-size: 0.85rem;
+    }
+    .shop-btn {
+        padding: 10px 30px;
+        font-size: 0.9rem;
+    }
+    .description {
+        font-size: 0.85rem;
+        /* Reduce max-width on mobile to avoid long lines */
+        max-width: 95%; 
+    }
+}
+
+/* 📱 Mobile (normal phones like iPhone SE) */
 @media (max-width: 480px) {
-  .title {
-    font-size: 1.5rem;
-  }
-  
-  .description {
-    font-size: 0.9rem;
-  }
+    .carousel-slide {
+        min-height: 480px;
+    }
+    .title {
+        font-size: 1.6rem;
+    }
+    .carousel-left img {
+        max-width: 160px;
+    }
+    .carousel-left::before {
+        width: 200px;
+        height: 200px;
+        border-width: 2px;
+    }
+}
+
+/* 📱 Small phones or very compact screens */
+@media (max-width: 360px) {
+    .carousel-slide {
+        min-height: 450px;
+    }
+    .title {
+        font-size: 1.4rem;
+    }
+    .tagline, .description {
+        font-size: 0.75rem;
+    }
+    .shop-btn {
+        padding: 8px 25px;
+        font-size: 0.8rem;
+    }
 }

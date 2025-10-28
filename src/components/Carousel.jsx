@@ -20,14 +20,14 @@ const Carousel = () => {
     slidesToShow: 1,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 3500,
-    arrows: true,
+    autoplaySpeed: 1500,
+    arrows: false,
   };
 
   return (
     <div className="carousel-wrapper">
       <Slider {...settings}>
-        {data?.slice(0, 5).map((item) => (
+        {data?.slice(0, 8).map((item) => (
           <div key={item.id} className="carousel-slide">
   <div className="carousel-left">
     <img

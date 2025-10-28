@@ -1,41 +1,73 @@
+/* 🌐 General Page Styles */
 .buy-page {
-  padding: 30px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  font-family: "Poppins", sans-serif;
+  background: #f8f9fc;
+  padding: 40px 80px;
+  color: #222;
+  min-height: 100vh;
+  margin-top: 60px
 }
 
+/* 🧾 Checkout Container */
 .checkout-container {
   background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  padding: 25px;
-  max-width: 750px;
-  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+  transition: all 0.3s ease-in-out;
 }
 
+.checkout-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #ff4c6a;
+}
+
+/* 📦 Checkout Content */
 .checkout-content {
   display: flex;
-  gap: 20px;
   align-items: flex-start;
+  gap: 40px;
 }
 
 .checkout-image {
-  width: 200px;
-  height: 200px;
-  object-fit: contain;
-  border-radius: 10px;
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
+/* 🧾 Product Details */
 .checkout-details {
   flex: 1;
 }
 
+.checkout-details h3 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  color: #2c2c54;
+}
+
+.checkout-details p {
+  margin: 5px 0;
+  font-size: 1rem;
+}
+
+.total-amount {
+  color: #28a745;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* 📋 Checkout Form */
 .checkout-form {
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
+  gap: 15px;
 }
 
 .checkout-form label {
@@ -45,52 +77,240 @@
 .checkout-form input,
 .checkout-form textarea,
 .checkout-form select {
-  padding: 8px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  outline: none;
-}
-
-.payment-btn {
-  background-color: #ff4d4d;
-  color: white;
-  border: none;
-  padding: 10px 20px;
+  padding: 10px 12px;
   border-radius: 8px;
-  cursor: pointer;
-  margin-top: 10px;
-  font-size: 16px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
 }
 
-.payment-btn:hover {
-  background-color: #e60000;
+.checkout-form input:focus,
+.checkout-form textarea:focus,
+.checkout-form select:focus {
+  border-color: #3b3b98;
 }
 
+/* 💳 Card Inputs Side by Side */
 .card-inputs {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: 15px;
 }
 
-.card-inputs input {
-  width: 100%;
+.card-inputs div {
+  flex: 1;
 }
 
+/* 🟢 Payment Button */
+.payment-btn {
+   background: linear-gradient(90deg, #ff4c6a, #c94bff);
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.payment-btn:hover {
+ transform: scale(1.1rem);
+}
+
+/* ✅ Confirmation Box */
 .confirmation-box {
   background: #fff;
+  border-radius: 15px;
+  max-width: 700px;
+  margin: 80px auto;
+  padding: 40px;
   text-align: center;
-  border-radius: 12px;
-  padding: 30px;
-  max-width: 600px;
-  width: 100%;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.confirmation-box h2 {
+  color: #28a745;
+  margin-bottom: 15px;
+}
+
+.confirmation-box p {
+  margin: 8px 0;
+  font-size: 1rem;
 }
 
 .address-box {
-  background: #f5f5f5;
+  background: #f2f2f2;
   padding: 10px;
   border-radius: 8px;
-  margin: 10px auto;
-  max-width: 400px;
-  font-size: 14px;
+  margin-top: 8px;
+  color: #555;
+}
+
+/* ------------------------------------------------------- */
+/* 🖥 Extra large screens (large desktops, TVs) */
+@media (max-width: 1400px) {
+  .buy-page {
+    padding: 40px 60px;
+  }
+}
+
+/* 💻 Large screens (laptops, desktops) */
+@media (max-width: 1200px) {
+  .checkout-content {
+    gap: 30px;
+  }
+
+  .checkout-image {
+    width: 260px;
+    height: 260px;
+  }
+}
+
+/* 🖥 Medium screens (small laptops, large tablets) */
+@media (max-width: 1024px) {
+  .buy-page {
+    padding: 30px 40px;
+  }
+
+  .checkout-container {
+    padding: 30px;
+  }
+
+  .checkout-image {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+/* 📱 Tablets (portrait) */
+@media (max-width: 992px) {
+  .checkout-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .checkout-image {
+    width: 280px;
+    height: 280px;
+  }
+
+  .checkout-details {
+    width: 100%;
+  }
+
+  .checkout-form {
+    align-items: center;
+  }
+
+  .checkout-form input,
+  .checkout-form textarea,
+  .checkout-form select {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .payment-btn {
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+/* 📱 Tablets (small or landscape) */
+@media (max-width: 768px) {
+  .checkout-container {
+    padding: 25px;
+  }
+
+  .checkout-image {
+    width: 240px;
+    height: 240px;
+  }
+
+  .card-inputs {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .payment-btn {
+    font-size: 0.95rem;
+  }
+}
+
+/* 📱 Mobile devices (large phones) */
+@media (max-width: 600px) {
+  .buy-page {
+    padding: 20px;
+  }
+
+  .checkout-container {
+    padding: 20px;
+  }
+
+  .checkout-image {
+    width: 200px;
+    height: 200px;
+  }
+
+  .checkout-details h3 {
+    font-size: 1.3rem;
+  }
+
+  .checkout-form input,
+  .checkout-form textarea,
+  .checkout-form select {
+    font-size: 0.9rem;
+  }
+
+  .payment-btn {
+    width: 100%;
+  }
+}
+
+/* 📱 Mobile (normal phones like iPhone SE) */
+@media (max-width: 480px) {
+  .checkout-container {
+    padding: 15px;
+  }
+
+  .checkout-image {
+    width: 180px;
+    height: 180px;
+  }
+
+  .checkout-details h3 {
+    font-size: 1.1rem;
+  }
+
+  .payment-btn {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* 📱 Small phones or very compact screens */
+@media (max-width: 360px) {
+  .buy-page {
+    padding: 10px;
+  }
+
+  .checkout-container {
+    padding: 10px;
+  }
+
+  .checkout-image {
+    width: 150px;
+    height: 150px;
+  }
+
+  .checkout-details h3 {
+    font-size: 1rem;
+  }
+
+  .payment-btn {
+    padding: 8px;
+    font-size: 0.85rem;
+  }
 }

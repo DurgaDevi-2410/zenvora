@@ -6,6 +6,7 @@
     justify-content: center;
     min-height: 100vh;
     font-family: Arial, sans-serif; /* A common, clean font */
+    margin-top: 50px;
 }
 
 /* The white box that holds the content */
@@ -23,7 +24,7 @@
     text-align: center;
     font-size: 32px;
     font-weight: bold;
-    color: #333;
+    color: #e63946;
     margin-bottom: 30px;
 }
 
@@ -36,7 +37,7 @@
 }
 
 .red-text {
-    color: #cc0000; /* Deep red color for headings */
+    color: #e63946; /* Deep red color for headings */
 }
 
 /* Paragraphs */
@@ -50,7 +51,7 @@
 
 
 .highlight-zaptro {
-    color: #cc0000;
+    color: #e63946;
     font-weight: bold;
 }
 
@@ -88,7 +89,7 @@
 
 /* Start Shopping Button */
 .start-shopping-button {
-    background-color: #cc0000;
+   background: linear-gradient(to right, #ff4d84, #a900ff);
     color: white;
     border: none;
     padding: 10px 30px;
