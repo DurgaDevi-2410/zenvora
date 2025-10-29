@@ -146,7 +146,7 @@ const MyNavbar = ({
                 <SignInButton className="button-signin bg-danger" />
               </SignedOut>
               <SignedIn>
-                <UserButton className="user-button" />
+                <UserButton />
               </SignedIn>
             </div>
           </div>
